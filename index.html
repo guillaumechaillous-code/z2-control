@@ -79,7 +79,7 @@ async function exportSessionCSV(){
  for(const s of sessionSamples){
   lines.push([Math.round(s.t/1000),new Date(s.at).toISOString(),s.hr??'',s.cad===null||s.cad===undefined?'':Number(s.cad).toFixed(1),s.power??'']);
  }
- const csv='\\uFEFF'+lines.map(row=>row.map(csvCell).join(';')).join('\\r\\n');
+ const csv='\uFEFF'+lines.map(row=>row.map(csvCell).join(';')).join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
  const stamp=(meta.startedAt?new Date(meta.startedAt):new Date()).toISOString().replace(/[:.]/g,'-');
  const filename='z2-control-'+stamp+'.csv';
